@@ -183,7 +183,7 @@ func (p *DaytonaPlugin) GetCredential(ctx context.Context, req *sdk.CredentialRe
 
 	return &sdk.Credential{
 		Value:      apiKey,
-		ExternalID: keyID,
+		Credential: keyID,
 		ExpiresAt:  expiresAt,
 		Metadata: map[string]string{
 			"key_name":        keyName,

@@ -102,7 +102,7 @@ func TestIntegration_FullLifecycle(t *testing.T) {
 	if cred.Value == "" {
 		t.Fatal("expected credential value (API key)")
 	}
-	if cred.ExternalID == "" {
+	if cred.Credential == "" {
 		t.Fatal("expected external ID (key ID/name)")
 	}
 	if cred.ExpiresAt.IsZero() {
@@ -112,14 +112,14 @@ func TestIntegration_FullLifecycle(t *testing.T) {
 	t.Logf("Created API key: %s... (expires: %v)", cred.Value[:min(20, len(cred.Value))], cred.ExpiresAt)
 
 	// Revoke the key
-	err = plugin.RevokeCredential(context.Background(), cred.ExternalID)
+	err = plugin.RevokeCredential(context.Background(), cred.Credential)
 	if err != nil {
 		t.Fatalf("RevokeCredential() error: %v", err)
 	}
 	t.Log("Revoked API key ✓")
 
 	// Revoking again should be idempotent
-	err = plugin.RevokeCredential(context.Background(), cred.ExternalID)
+	err = plugin.RevokeCredential(context.Background(), cred.Credential)
 	if err != nil {
 		t.Fatalf("Second revoke should be idempotent: %v", err)
 	}
